@@ -154,6 +154,56 @@ video{box-shadow:10px 10px 0 var(--orange)}
 .rv.in{opacity:1;transform:none}
 .svc div.rv.in:hover{transform:rotate(-1.2deg) translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.blobs i{animation:none}}
+
+/* ---- v3: dark neon ---- */
+:root{--bg:#07060f;--surface:#12102a;--ink:#f2f0ff;--muted:#a19dcc;--line:#2b2757;--blue:#22e3ff;--cyan:#22e3ff;--pink:#ff2bd6;--lime:#b6ff3b;--yellow:#ffe14d;--violet:#8a5cff;--orange:#ff8a3d;color-scheme:dark}
+body{background-image:linear-gradient(rgba(138,92,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(138,92,255,.08) 1px,transparent 1px);background-size:48px 48px}
+.blobs i{opacity:.28}.blobs i:nth-child(3){background:var(--violet)}
+h1{text-shadow:0 0 40px rgba(138,92,255,.45)}
+.rot{color:#07060f;text-shadow:none;box-shadow:0 0 30px rgba(182,255,59,.5)}
+.btn{background:transparent;color:var(--cyan);border:2px solid var(--cyan);box-shadow:0 0 18px rgba(34,227,255,.45),inset 0 0 12px rgba(34,227,255,.15)}
+.btn:hover{background:var(--cyan);color:#07060f;box-shadow:0 0 34px rgba(34,227,255,.8)}
+.btn.lime{color:#07060f;border:2px solid var(--lime)!important;box-shadow:0 0 22px rgba(182,255,59,.55)}
+.btn.lime:hover{box-shadow:0 0 38px rgba(182,255,59,.9)}
+.btn.ghost{color:var(--pink);border-color:var(--pink);box-shadow:0 0 18px rgba(255,43,214,.4)}
+.btn.ghost:hover{background:var(--pink);color:#07060f}
+#contact .btn{background:transparent}
+#contact .btn:hover{background:var(--cyan)}
+.chat{border-color:var(--cyan);box-shadow:0 0 45px rgba(34,227,255,.35),0 0 0 1px rgba(34,227,255,.3)}
+.m.bot{background:#1d1a42;color:var(--ink)}
+.m.me{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+.chip{color:var(--ink);border-color:var(--violet)}
+.chip:hover{background:var(--lime);color:#07060f;border-color:var(--lime)}
+.marquee,.marquee.alt{background:#0d0b22;color:var(--cyan);border-block:2px solid var(--cyan);box-shadow:0 0 28px rgba(34,227,255,.35)}
+.track span{text-shadow:0 0 14px currentColor}
+.track span:nth-child(even){color:var(--pink)}
+.marquee.alt{color:var(--lime);border-color:var(--pink);box-shadow:0 0 28px rgba(255,43,214,.35)}
+.marquee.alt .track span:nth-child(even){color:var(--violet)}
+.stat b{text-shadow:0 0 28px currentColor}
+.svc div:nth-child(n){background:var(--surface);color:var(--ink);border-color:var(--c,var(--cyan))}
+.svc div:nth-child(6n+1){--c:var(--cyan)}.svc div:nth-child(6n+2){--c:var(--pink)}.svc div:nth-child(6n+3){--c:var(--lime)}
+.svc div:nth-child(6n+4){--c:var(--violet)}.svc div:nth-child(6n+5){--c:var(--yellow)}.svc div:nth-child(6n){--c:var(--orange)}
+.svc h3{color:var(--c)}
+.svc div:hover{background:#1a1740!important;box-shadow:0 0 32px var(--c)}
+.svc div:hover h3{color:var(--c)}
+#demo{background:#0e0a26;box-shadow:0 0 0 100vmax #0e0a26}
+#demo .lead{color:var(--muted)}
+#process{background:#061a22;box-shadow:0 0 0 100vmax #061a22}
+#process .lead,#process .steps p{color:var(--muted)}
+#process .steps li{border-top-color:var(--cyan)}
+#process .steps li::before{color:var(--cyan);text-shadow:0 0 20px currentColor}
+#process .steps li:nth-child(2)::before{color:var(--pink)}#process .steps li:nth-child(3)::before{color:var(--lime)}#process .steps li:nth-child(4)::before{color:var(--violet)}
+#contact{background:#1a0726;box-shadow:0 0 0 100vmax #1a0726}
+#contact .lead,#contact .note{color:var(--muted)}
+input,select,textarea{border-color:var(--line)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 16px rgba(34,227,255,.5)}
+video{border-color:var(--pink);box-shadow:0 0 50px rgba(255,43,214,.4)}
+.tags li:nth-child(n){background:var(--surface);color:var(--ink);border-color:var(--line)}
+.tags li:hover{background:var(--cyan);color:#07060f;border-color:var(--cyan);box-shadow:0 0 22px rgba(34,227,255,.7)}
+.social a{border-color:var(--line)}
+.social a:hover{background:var(--lime);color:#07060f;border-color:var(--lime);box-shadow:0 0 22px rgba(182,255,59,.6)}
+footer{border-top-color:var(--line)}
+.status{border-color:var(--lime);box-shadow:0 0 18px rgba(182,255,59,.3)}
 </style>
 </head>
 <body>
@@ -230,7 +280,6 @@ video{box-shadow:10px 10px 0 var(--orange)}
 
 <section id="stack">
   <h2>Tools I use</h2>
-  <p class="lead">Edit this list to match your real skills.</p>
   <ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>WordPress</li><li>REST APIs</li><li>OpenAI / Claude APIs</li><li>WhatsApp Business API</li><li>MySQL / MongoDB</li></ul>
 </section>
 
