@@ -204,6 +204,12 @@ video{border-color:var(--pink);box-shadow:0 0 50px rgba(255,43,214,.4)}
 .social a:hover{background:var(--lime);color:#07060f;border-color:var(--lime);box-shadow:0 0 22px rgba(182,255,59,.6)}
 footer{border-top-color:var(--line)}
 .status{border-color:var(--lime);box-shadow:0 0 18px rgba(182,255,59,.3)}
+
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem 2.5rem}
+.grp h3{font-size:1.2rem;margin-bottom:.8rem;color:var(--c)}
+.grp:nth-child(1){--c:var(--cyan)}.grp:nth-child(2){--c:var(--pink)}.grp:nth-child(3){--c:var(--lime)}
+.grp:nth-child(4){--c:var(--violet)}.grp:nth-child(5){--c:var(--yellow)}.grp:nth-child(6){--c:var(--orange)}
+@media (max-width:700px){.groups{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -280,7 +286,14 @@ footer{border-top-color:var(--line)}
 
 <section id="stack">
   <h2>Tools I use</h2>
-  <ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>WordPress</li><li>REST APIs</li><li>OpenAI / Claude APIs</li><li>WhatsApp Business API</li><li>MySQL / MongoDB</li></ul>
+  <div class="groups">
+    <div class="grp"><h3>Websites &amp; apps</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>WordPress</li><li>MySQL / MongoDB</li></ul></div>
+    <div class="grp"><h3>AI &amp; chatbots</h3><ul class="tags"><li>OpenAI / Claude APIs</li><li>WhatsApp Business API</li><li>Telegram Bot API</li><li>REST APIs</li></ul></div>
+    <div class="grp"><h3>Automation</h3><ul class="tags"><li>Zapier</li><li>Make</li><li>Webhooks</li><li>Google Sheets</li></ul></div>
+    <div class="grp"><h3>Graphic design</h3><ul class="tags"><li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>Canva</li></ul></div>
+    <div class="grp"><h3>Video editing</h3><ul class="tags"><li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>CapCut</li></ul></div>
+    <div class="grp"><h3>SEO</h3><ul class="tags"><li>Google Search Console</li><li>Google Analytics</li><li>Ahrefs</li><li>Lighthouse</li></ul></div>
+  </div>
 </section>
 
 <section id="contact">
