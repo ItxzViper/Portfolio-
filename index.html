@@ -210,6 +210,19 @@ footer{border-top-color:var(--line)}
 .grp:nth-child(1){--c:var(--cyan)}.grp:nth-child(2){--c:var(--pink)}.grp:nth-child(3){--c:var(--lime)}
 .grp:nth-child(4){--c:var(--violet)}.grp:nth-child(5){--c:var(--yellow)}.grp:nth-child(6){--c:var(--orange)}
 @media (max-width:700px){.groups{grid-template-columns:1fr}}
+
+/* send animation */
+.btn.sending{pointer-events:none;opacity:.85}
+.btn .sp{display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:.55em;vertical-align:-.12em;animation:sendSpin .7s linear infinite}
+@keyframes sendSpin{to{transform:rotate(360deg)}}
+.btn.sent,.btn.sent:hover{background:rgba(46,229,157,.16)!important;border-color:#2ee59d!important;color:#2ee59d!important;box-shadow:0 0 24px rgba(46,229,157,.55),inset 0 0 12px rgba(46,229,157,.2)!important;animation:sendPop .55s}
+@keyframes sendPop{0%{transform:scale(.9)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.btn.shake{animation:sendShake .45s}
+@keyframes sendShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.plane{position:fixed;z-index:60;width:34px;height:34px;pointer-events:none;color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan));animation:sendFly 1s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes sendFly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(380px,-300px) rotate(-12deg) scale(.4);opacity:0}}
+.conf{position:fixed;z-index:60;width:9px;height:9px;border-radius:2px;pointer-events:none;animation:sendBurst .9s ease-out forwards}
+@keyframes sendBurst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 </style>
 </head>
 <body>
@@ -306,6 +319,7 @@ footer{border-top-color:var(--line)}
       <select name="service"><option>Business website</option><option>AI chatbot</option><option>WhatsApp / Telegram bot</option><option>Custom web app</option><option>Automation</option><option>Maintenance</option><option>Graphic design</option><option>Video editing</option><option>SEO services</option></select>
     </label>
     <label>Project details<textarea name="msg" required minlength="10"></textarea></label>
+    <label style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
     <button class="btn" type="submit">Send enquiry</button>
     <p class="note" id="status" role="status"></p>
   </form>
@@ -398,24 +412,55 @@ rvs.forEach(function(el){
 document.getElementById("y").textContent = new Date().getFullYear();
 
 // Contact form
+var T0 = Date.now();
+var reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+function sendFx(btn){
+  if (reduceMotion) return;
+  var r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var pl = document.createElement("div"); pl.className = "plane";
+  pl.style.left = (cx - 17) + "px"; pl.style.top = (cy - 17) + "px";
+  pl.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>';
+  document.body.appendChild(pl); setTimeout(function(){ pl.remove(); }, 1000);
+  var cols = ["#22e3ff","#ff4fd8","#c6ff4d","#ffd34d","#8f6bff"];
+  for (var i = 0; i < 26; i++) {
+    var c = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+    c.className = "conf";
+    c.style.cssText = "left:" + cx + "px;top:" + cy + "px;background:" + cols[i % 5] + ";--x:" + (Math.cos(a) * d) + "px;--y:" + (Math.sin(a) * d - 40) + "px;--r:" + (Math.random() * 540 - 270) + "deg";
+    document.body.appendChild(c);
+    setTimeout((function(el){ return function(){ el.remove(); }; })(c), 950);
+  }
+}
 document.getElementById("f").addEventListener("submit", function(e){
   e.preventDefault();
-  var f = e.target;
+  var f = e.target, st = document.getElementById("status"), btn = f.querySelector("button[type=submit]");
+  if (f._gotcha && f._gotcha.value) { f.reset(); return; }
+  if (Date.now() - T0 < 3000) { st.textContent = "Please take a moment to fill in the form, then try again."; return; }
   var body = "Name: " + f.name.value + "\nEmail: " + f.email.value + "\nService: " + f.service.value + "\n\n" + f.msg.value;
-  var st = document.getElementById("status"), btn = f.querySelector("button");
+  var label = btn.textContent;
+  function done(ok){
+    btn.classList.remove("sending"); btn.disabled = false;
+    if (ok) {
+      btn.classList.add("sent"); btn.textContent = "Sent \u2713"; sendFx(btn);
+      setTimeout(function(){ btn.classList.remove("sent"); btn.textContent = label; }, 3500);
+    } else {
+      btn.textContent = label; btn.classList.add("shake");
+      setTimeout(function(){ btn.classList.remove("shake"); }, 500);
+    }
+  }
   function fallback(){
-    st.textContent = "Couldn’t send directly, so I’m opening your email app. If nothing opens, email " + EMAIL + ".";
+    done(false);
+    st.textContent = "Couldn\u2019t send directly, so I\u2019m opening your email app. If nothing opens, email " + EMAIL + ".";
     location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Project enquiry: " + f.service.value) + "&body=" + encodeURIComponent(body);
   }
-  btn.disabled = true; st.textContent = "Sending…";
+  btn.classList.add("sending"); btn.disabled = true; btn.innerHTML = '<span class="sp"></span>Sending\u2026'; st.textContent = "";
   fetch(FORMSPREE, {
     method: "POST",
     headers: {"Accept": "application/json", "Content-Type": "application/json"},
     body: JSON.stringify({name: f.name.value, email: f.email.value, service: f.service.value, message: f.msg.value})
   }).then(function(r){
-    if (r.ok) { f.reset(); st.textContent = "Thanks! Your enquiry was sent and I’ll reply by email."; }
+    if (r.ok) { f.reset(); st.textContent = "Thanks! Your enquiry was sent and I\u2019ll reply by email."; done(true); }
     else { fallback(); }
-  }).catch(fallback).then(function(){ btn.disabled = false; });
+  }).catch(fallback);
 });
 </script>
 </body>
