@@ -338,7 +338,8 @@ footer{border-top-color:var(--line)}
 
 <script>
 var EMAIL = "tabishhussain213@gmail.com";
-var FORMSPREE = "https://formspree.io/f/xwlodvkb";
+var W3F_URL = "https://api.web3forms.com/submit";
+var W3F_KEY = "8f0a37b3-5390-40a4-9f06-d90d2faa3835";
 
 // Rotating headline word
 var words = ["websites","AI chatbots","WhatsApp bots","web apps","automations"], wi = 0, rot = document.getElementById("rot");
@@ -447,20 +448,28 @@ document.getElementById("f").addEventListener("submit", function(e){
       setTimeout(function(){ btn.classList.remove("shake"); }, 500);
     }
   }
-  function fallback(){
+  function fallback(why){
     done(false);
-    st.textContent = "Couldn\u2019t send directly, so I\u2019m opening your email app. If nothing opens, email " + EMAIL + ".";
+    st.textContent = "Couldn\u2019t send directly (" + (typeof why === "string" ? why : "network error") + "), so I\u2019m opening your email app. If nothing opens, email " + EMAIL + ".";
     location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Project enquiry: " + f.service.value) + "&body=" + encodeURIComponent(body);
   }
   btn.classList.add("sending"); btn.disabled = true; btn.innerHTML = '<span class="sp"></span>Sending\u2026'; st.textContent = "";
-  fetch(FORMSPREE, {
+  fetch(W3F_URL, {
     method: "POST",
     headers: {"Accept": "application/json", "Content-Type": "application/json"},
-    body: JSON.stringify({name: f.name.value, email: f.email.value, service: f.service.value, message: f.msg.value})
+    body: JSON.stringify({
+      access_key: W3F_KEY,
+      subject: "New portfolio enquiry: " + f.service.value,
+      from_name: "Portfolio website",
+      name: f.name.value, email: f.email.value, service: f.service.value, message: f.msg.value
+    })
   }).then(function(r){
-    if (r.ok) { f.reset(); st.textContent = "Thanks! Your enquiry was sent and I\u2019ll reply by email."; done(true); }
-    else { fallback(); }
-  }).catch(fallback);
+    return r.json().then(function(d){ return {ok: r.ok && d.success !== false, status: r.status}; },
+                         function(){ return {ok: r.ok, status: r.status}; });
+  }).then(function(x){
+    if (x.ok) { f.reset(); st.textContent = "Thanks! Your enquiry was sent and I\u2019ll reply by email."; done(true); }
+    else { fallback("error " + x.status); }
+  }).catch(function(){ fallback("network error"); });
 });
 </script>
 </body>
